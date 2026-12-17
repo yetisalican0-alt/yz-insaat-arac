@@ -1,0 +1,95 @@
+{
+  "modul": "zemin",
+  "baslik": "Sıvılaşma Riski Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "sivilasma",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "PGA_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.4,
+      "medyan": 0.3
+    },
+    {
+      "ad": "derinlik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.5,
+      "max": 15.0,
+      "medyan": 7.5
+    },
+    {
+      "ad": "gwt_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.0,
+      "max": 3.0,
+      "medyan": 2.0
+    },
+    {
+      "ad": "N1_60",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.0,
+      "max": 104.8,
+      "medyan": 29.8
+    },
+    {
+      "ad": "ince_dane_yuzde",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 38.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "sigma_v_eff_kPa",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 21.1,
+      "max": 160.7,
+      "medyan": 87.5
+    }
+  ],
+  "siniflar": {
+    "0": "Sıvılaşma beklenmiyor",
+    "1": "Sıvılaşma riski var"
+  },
+  "cv": {
+    "accuracy": 0.9151943462897526,
+    "recall_pozitif": 0.8333333333333334,
+    "precision_pozitif": 0.8928571428571429
+  },
+  "taban": {
+    "accuracy": 0.6819787985865724,
+    "recall_pozitif": 0.0,
+    "precision_pozitif": 0.0
+  },
+  "algoritma": "Rastgele orman (dengeli)",
+  "parametreler": {
+    "on_isleme": "StandardScaler",
+    "cv": "GroupKFold(5), sondaj_no'ya göre",
+    "secim_kurali": "recall ≥ 0.8 olanlar içinde en yüksek doğruluk",
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced"
+  },
+  "n_egitim": 283,
+  "sinirlar": [
+    "Model yaklaşık 280 tabakalık yapay veriyle eğitildi; gerçek sahada zemin değişkenliği ve SPT ölçüm hataları tahmini bozabilir.",
+    "Güvenlik faktörünün 1'e yakın olduğu sınır durumlarda model en çok yanılır; sıvılaşan bir tabakayı 'beklenmiyor' olarak gösterebilir, bu nedenle sonuç tek başına tasarım kararı için kullanılamaz.",
+    "Eğitim aralığının dışındaki değerlerde (örneğin PGA 0.2–0.4 g dışında ya da 15 m'den derin tabakalar) tahmin güvenilmezdir."
+  ],
+  "veri_ozeti": "b5531985d8a142569f3940574757afaad0db2f677532474581cac48662885392",
+  "paket_no": 2022232079,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.12.13",
+  "tarih": "2026-12-14"
+}

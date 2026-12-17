@@ -1,0 +1,112 @@
+{
+  "modul": "beton",
+  "baslik": "Beton Dayanımı Tahmini",
+  "gorev": "regresyon",
+  "hedef": "dayanim_MPa",
+  "birim": "MPa",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "cimento_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 121.5,
+      "max": 535.6,
+      "medyan": 293.20000000000005
+    },
+    {
+      "ad": "curuf_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 299.5,
+      "medyan": 73.0
+    },
+    {
+      "ad": "kul_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 199.8,
+      "medyan": 26.75
+    },
+    {
+      "ad": "su_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 125.0,
+      "max": 224.8,
+      "medyan": 176.45
+    },
+    {
+      "ad": "superakiskan_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 19.86,
+      "medyan": 8.225000000000001
+    },
+    {
+      "ad": "iri_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 828.5,
+      "max": 1419.1,
+      "medyan": 1066.8
+    },
+    {
+      "ad": "ince_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 473.0,
+      "max": 875.1,
+      "medyan": 640.55
+    },
+    {
+      "ad": "yas_gun",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 3.0,
+      "max": 365.0,
+      "medyan": 28.0
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 3.089387945343765,
+    "rmse": 3.921417093933267,
+    "r2": 0.9511360187123142
+  },
+  "taban": {
+    "mae": 14.7170390625,
+    "rmse": 17.77029544688358,
+    "r2": -0.0034415279308843694
+  },
+  "algoritma": "Yapay sinir ağı (MLP) + ölçeklenmiş hedef",
+  "parametreler": {
+    "on_isleme": "StandardScaler (yas_gun için önce log)",
+    "hedef_donusumu": "standartlaştırma",
+    "cv": "KFold(5, shuffle, random_state=42)",
+    "hidden_layer_sizes": [
+      32,
+      16
+    ],
+    "alpha": 0.01,
+    "learning_rate_init": 0.01,
+    "max_iter": 3000,
+    "early_stopping": false,
+    "random_state": 0
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model 400 yapay numuneyle eğitildi; çimento tipi, agrega kalitesi ve kür koşulları gibi etkileri görmez, bu yüzden gerçek bir karışımda dayanım farklı çıkabilir.",
+    "Yüksek dayanımlı (70 MPa üstü) ve çok erken yaştaki numunelerde örnek az olduğu için hata büyür; eğitim aralığı dışındaki karışımlarda tahmin güvenilmezdir.",
+    "Sinir ağı parçalı doğrusal bir eğri öğrenir; yaşa göre dayanım eğrisinin ince ayrıntıları hatalı olabilir, bu araç laboratuvar deneyinin yerini tutmaz."
+  ],
+  "veri_ozeti": "1bc58321bbf284dec836516088d3c10a7e7f0a24c279d809193bd2a89ceef910",
+  "paket_no": 2022232079,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.12.13",
+  "tarih": "2026-12-14"
+}

@@ -1,0 +1,107 @@
+{
+  "modul": "sehim",
+  "baslik": "Kiriş Sehim Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sehim_mm",
+  "birim": "mm",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "malzeme",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Beton",
+        "Çelik"
+      ],
+      "varsayilan": "Beton"
+    },
+    {
+      "ad": "kesit_tipi",
+      "tip": "kategori",
+      "secenekler": [
+        "Dikdörtgen",
+        "HEA",
+        "IPE",
+        "T-Kesit"
+      ],
+      "varsayilan": "HEA"
+    },
+    {
+      "ad": "aciklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.1,
+      "max": 11.9,
+      "medyan": 7.55
+    },
+    {
+      "ad": "yayili_yuk_kNm",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 5.1,
+      "max": 80.0,
+      "medyan": 43.7
+    },
+    {
+      "ad": "noktasal_yuk_kN",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 149.7,
+      "medyan": 61.2
+    },
+    {
+      "ad": "kesit_genislik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.1,
+      "max": 0.4,
+      "medyan": 0.235
+    },
+    {
+      "ad": "kesit_yukseklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.8,
+      "medyan": 0.55
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 3.8027480880599263,
+    "rmse": 6.075194583700995,
+    "r2": 0.9412913766889492
+  },
+  "taban": {
+    "mae": 18.929543734375002,
+    "rmse": 25.143598500493358,
+    "r2": -0.005625732002044748
+  },
+  "algoritma": "Lineer + log hedef + log girdi (log-log)",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler (+ log girdi)",
+    "hedef_donusumu": "log",
+    "cv": "KFold(5, shuffle, random_state=42)",
+    "log_girdiler": [
+      "aciklik_m",
+      "yayili_yuk_kNm",
+      "noktasal_yuk_kN",
+      "kesit_genislik_m",
+      "kesit_yukseklik_m"
+    ]
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model 400 yapay kirişle eğitildi; mesnet koşulu, malzeme kalitesi ve sünme gibi etkileri görmez, bu yüzden gerçek bir kirişte sehim farklı çıkabilir.",
+    "Çok küçük sehimlerde (birkaç mm) yüzde hata büyüktür; çok uzun açıklık ya da çok narin kesit gibi eğitim aralığının dışındaki durumlarda tahmin güvenilmezdir.",
+    "Model yayılı ve noktasal yükün aynı anda etkidiği durumu yaklaşık olarak öğrenir; bu tahmin yönetmelik kontrolü yerine kullanılamaz."
+  ],
+  "veri_ozeti": "d067074074367dc0248ecbf900899f2b270f2eaa05e9b3e6d2632434984dbb9c",
+  "paket_no": 2022232079,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.12.13",
+  "tarih": "2026-12-14"
+}

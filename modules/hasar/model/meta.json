@@ -1,0 +1,124 @@
+{
+  "modul": "hasar",
+  "baslik": "Bina Hasar Seviyesi Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "hasar_seviyesi",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "yapi_turu",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Betonarme",
+        "Yığma",
+        "Çelik"
+      ],
+      "varsayilan": "Betonarme"
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 1.0,
+      "max": 12.0,
+      "medyan": 4.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 1970.0,
+      "max": 2022.0,
+      "medyan": 2002.5
+    },
+    {
+      "ad": "deprem_bolgesi",
+      "tip": "kategori",
+      "secenekler": [
+        "1. Derece",
+        "2. Derece",
+        "3. Derece"
+      ],
+      "varsayilan": "2. Derece"
+    },
+    {
+      "ad": "pga_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.045,
+      "max": 0.8,
+      "medyan": 0.187
+    },
+    {
+      "ad": "catl_yogunluk",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.02,
+      "max": 0.99,
+      "medyan": 0.385
+    },
+    {
+      "ad": "deformasyon_yuzde",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.05,
+      "max": 8.0,
+      "medyan": 0.865
+    },
+    {
+      "ad": "doseme_hasari",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 1.0,
+      "medyan": 0.0
+    },
+    {
+      "ad": "kolon_hasari",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 1.0,
+      "medyan": 0.0
+    }
+  ],
+  "siniflar": {
+    "0": "Hasarsız",
+    "1": "Hafif",
+    "2": "Orta",
+    "3": "Ağır",
+    "4": "Yıkık"
+  },
+  "cv": {
+    "accuracy": 0.89,
+    "bir_sinif_dogrulugu": 1.0
+  },
+  "taban": {
+    "accuracy": 0.345,
+    "bir_sinif_dogrulugu": 0.64
+  },
+  "algoritma": "Rastgele orman",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "cv": "StratifiedKFold(5, shuffle, random_state=42)",
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced"
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisinde Ağır (48) ve Yıkık (25) sınıflarında az örnek vardır; model en çok bu üst hasar seviyelerinde yanılır ve komşu sınıfla karıştırır.",
+    "Model komşu seviyeleri (örneğin Orta ile Ağır) ayırt etmekte zorlanabilir; hatalı tahminlerin büyük kısmı gerçek seviyenin bir altı ya da bir üstüdür.",
+    "Çatlak yoğunluğu ve deformasyon ölçümleri hatalıysa tahmin de hatalı olur; bu araç yerinde uzman incelemesinin yerini tutmaz."
+  ],
+  "veri_ozeti": "d8683a51dafa0052d0834ebc0167f2137b810a99a67a9a16e8341e957cc0687c",
+  "paket_no": 2022232079,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.12.13",
+  "tarih": "2026-12-14"
+}

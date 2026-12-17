@@ -1,0 +1,93 @@
+{
+  "modul": "maliyet",
+  "baslik": "İnşaat Maliyet Tahmini",
+  "gorev": "regresyon",
+  "hedef": "toplam_maliyet_TL",
+  "birim": "TL",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 305.0,
+      "max": 3487.0,
+      "medyan": 1858.5
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 8.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2019.5
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "B"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Konya"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 11014583.1440421,
+    "rmse": 15595773.329067303,
+    "r2": 0.9527016342855872
+  },
+  "taban": {
+    "mae": 59006737.40625,
+    "rmse": 72063404.62995642,
+    "r2": -0.009861601193963399
+  },
+  "algoritma": "Lineer + log hedef + log girdi (log-log)",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler (+ log girdi)",
+    "hedef_donusumu": "log",
+    "cv": "KFold(5, shuffle, random_state=42)",
+    "log_girdiler": [
+      "alan_m2",
+      "kat_sayisi"
+    ]
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model yalnızca 400 yapay projeyle eğitildi; gerçek projelerde, özellikle enflasyonun hızlı değiştiği dönemlerde, maliyet tahmini büyük ölçüde sapabilir.",
+    "Eğitim aralığının dışındaki projelerde (örneğin 3500 m²'den büyük alan, 15'ten fazla kat ya da 2015–2024 dışındaki yıllar) tahmin güvenilmezdir; log-log model bu bölgede eğilimi sınırsız uzatır.",
+    "Model yalnızca tablodaki beş özelliği görür; malzeme kalitesi, mimari detay, arsa ve yüklenici farkları gibi maliyeti etkileyen diğer etkenler modelde yoktur."
+  ],
+  "veri_ozeti": "24833783194f92aa6cbabe1e0a8af115c77078147e8dab84240f5e51ca0b23e4",
+  "paket_no": 2022232079,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.12.13",
+  "tarih": "2026-12-14"
+}
