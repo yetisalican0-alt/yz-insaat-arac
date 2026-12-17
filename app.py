@@ -66,7 +66,16 @@ with st.sidebar:
   d.onclick = () => {
     try {
       const deger = JSON.stringify({name: koyu ? "Light" : "Dark"});
-      const yollar = new Set(YOLLAR.concat([P.location.pathname.replace(/\\/$/, "") || "/"]));
+      const yol = P.location.pathname, yollar = new Set();
+      // Streamlit Cloud uygulamayı "/~/+/..." altında da çalıştırabilir; her iki biçim de yazılır.
+      ["", "/~/+"].forEach(on => YOLLAR.forEach(y => {
+        const tam = (on + y).replace(/\\/+$/, "") || "/";
+        yollar.add(tam); yollar.add(tam + "/");
+      }));
+      yollar.add(yol); yollar.add(yol.replace(/\\/+$/, "") || "/"); yollar.add(yol.replace(/\\/*$/, "/"));
+      Object.keys(P.localStorage).forEach(k => {                 // zaten kayıtlı tema seçimleri
+        if (k.startsWith("stActiveTheme-")) P.localStorage.setItem(k, deger);
+      });
       yollar.forEach(y => P.localStorage.setItem("stActiveTheme-" + y + "-v1", deger));
     } catch (e) {}
     P.location.reload();
