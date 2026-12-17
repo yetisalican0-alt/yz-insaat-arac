@@ -1,0 +1,257 @@
+{
+  "maliyet": {
+    "adaylar": [
+      {
+        "ad": "Taban",
+        "taban": true,
+        "mae": 59006737.4062,
+        "rmse": 72063404.63,
+        "r2": -0.0099
+      },
+      {
+        "ad": "Lineer",
+        "taban": false,
+        "mae": 16585759.2394,
+        "rmse": 21977526.5834,
+        "r2": 0.9061
+      },
+      {
+        "ad": "Rastgele orman",
+        "taban": false,
+        "mae": 13701450.8583,
+        "rmse": 19092011.7506,
+        "r2": 0.9291
+      },
+      {
+        "ad": "Gradient Boosting + log hedef",
+        "taban": false,
+        "mae": 12652670.0942,
+        "rmse": 17613862.9108,
+        "r2": 0.9397
+      },
+      {
+        "ad": "Lineer + log hedef + log girdi (log-log)",
+        "taban": false,
+        "mae": 11014583.144,
+        "rmse": 15595773.3291,
+        "r2": 0.9527
+      }
+    ],
+    "secilen": "Lineer + log hedef + log girdi (log-log)"
+  },
+  "sure": {
+    "adaylar": [
+      {
+        "ad": "Taban",
+        "taban": true,
+        "mae": 5.8127,
+        "rmse": 6.9384,
+        "r2": -0.0014
+      },
+      {
+        "ad": "Ridge (lineer)",
+        "taban": false,
+        "mae": 1.9601,
+        "rmse": 2.5864,
+        "r2": 0.8609
+      },
+      {
+        "ad": "Rastgele orman",
+        "taban": false,
+        "mae": 2.239,
+        "rmse": 2.908,
+        "r2": 0.8241
+      },
+      {
+        "ad": "Gradient Boosting",
+        "taban": false,
+        "mae": 2.0464,
+        "rmse": 2.7157,
+        "r2": 0.8466
+      },
+      {
+        "ad": "Ridge + log hedef",
+        "taban": false,
+        "mae": 2.1496,
+        "rmse": 2.8986,
+        "r2": 0.8252
+      }
+    ],
+    "secilen": "Ridge (lineer)"
+  },
+  "sehim": {
+    "adaylar": [
+      {
+        "ad": "Taban",
+        "taban": true,
+        "mae": 18.9295,
+        "rmse": 25.1436,
+        "r2": -0.0056
+      },
+      {
+        "ad": "Lineer",
+        "taban": false,
+        "mae": 9.8114,
+        "rmse": 13.8804,
+        "r2": 0.6935
+      },
+      {
+        "ad": "Rastgele orman",
+        "taban": false,
+        "mae": 8.8526,
+        "rmse": 14.2784,
+        "r2": 0.6757
+      },
+      {
+        "ad": "Gradient Boosting + log hedef",
+        "taban": false,
+        "mae": 4.6063,
+        "rmse": 8.0754,
+        "r2": 0.8963
+      },
+      {
+        "ad": "Lineer + log hedef + log girdi (log-log)",
+        "taban": false,
+        "mae": 3.8027,
+        "rmse": 6.0752,
+        "r2": 0.9413
+      }
+    ],
+    "secilen": "Lineer + log hedef + log girdi (log-log)"
+  },
+  "hasar": {
+    "adaylar": [
+      {
+        "ad": "Taban",
+        "taban": true,
+        "accuracy": 0.345,
+        "bir_sinif_dogrulugu": 0.64
+      },
+      {
+        "ad": "Lojistik regresyon",
+        "taban": false,
+        "accuracy": 0.8125,
+        "bir_sinif_dogrulugu": 0.995
+      },
+      {
+        "ad": "Rastgele orman",
+        "taban": false,
+        "accuracy": 0.89,
+        "bir_sinif_dogrulugu": 1.0
+      },
+      {
+        "ad": "Gradient Boosting",
+        "taban": false,
+        "accuracy": 0.8575,
+        "bir_sinif_dogrulugu": 0.9975
+      }
+    ],
+    "secilen": "Rastgele orman"
+  },
+  "zemin": {
+    "adaylar": [
+      {
+        "ad": "Taban",
+        "taban": true,
+        "accuracy": 0.682,
+        "recall_pozitif": 0.0,
+        "precision_pozitif": 0.0
+      },
+      {
+        "ad": "Lojistik regresyon",
+        "taban": false,
+        "accuracy": 0.9117,
+        "recall_pozitif": 0.8556,
+        "precision_pozitif": 0.8652
+      },
+      {
+        "ad": "Rastgele orman (dengeli)",
+        "taban": false,
+        "accuracy": 0.9152,
+        "recall_pozitif": 0.8333,
+        "precision_pozitif": 0.8929
+      },
+      {
+        "ad": "Gradient Boosting",
+        "taban": false,
+        "accuracy": 0.8869,
+        "recall_pozitif": 0.8111,
+        "precision_pozitif": 0.8295
+      }
+    ],
+    "secilen": "Rastgele orman (dengeli)"
+  },
+  "beton": {
+    "adaylar": [
+      {
+        "ad": "Taban",
+        "taban": true,
+        "mae": 14.717,
+        "rmse": 17.7703,
+        "r2": -0.0034
+      },
+      {
+        "ad": "Lineer",
+        "taban": false,
+        "mae": 4.2617,
+        "rmse": 5.372,
+        "r2": 0.9083
+      },
+      {
+        "ad": "Rastgele orman",
+        "taban": false,
+        "mae": 4.9384,
+        "rmse": 6.2491,
+        "r2": 0.8759
+      },
+      {
+        "ad": "Gradient Boosting + log hedef",
+        "taban": false,
+        "mae": 3.6554,
+        "rmse": 4.7227,
+        "r2": 0.9291
+      },
+      {
+        "ad": "Yapay sinir ağı (MLP) + ölçeklenmiş hedef",
+        "taban": false,
+        "mae": 3.0894,
+        "rmse": 3.9214,
+        "r2": 0.9511
+      }
+    ],
+    "secilen": "Yapay sinir ağı (MLP) + ölçeklenmiş hedef"
+  },
+  "enerji": {
+    "adaylar": [
+      {
+        "ad": "Taban",
+        "taban": true,
+        "mae": 97.1609,
+        "rmse": 124.8155,
+        "r2": -0.0314
+      },
+      {
+        "ad": "Lineer",
+        "taban": false,
+        "mae": 28.7269,
+        "rmse": 36.9042,
+        "r2": 0.9098
+      },
+      {
+        "ad": "Rastgele orman",
+        "taban": false,
+        "mae": 42.7699,
+        "rmse": 56.0894,
+        "r2": 0.7917
+      },
+      {
+        "ad": "Lineer + log hedef",
+        "taban": false,
+        "mae": 13.4389,
+        "rmse": 17.4406,
+        "r2": 0.9799
+      }
+    ],
+    "secilen": "Lineer + log hedef"
+  }
+}
